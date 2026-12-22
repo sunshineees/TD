@@ -10,6 +10,10 @@ config/name="Tower Defense"
 run/main_scene="res://scenes/MainMenu.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
+[autoload]
+
+SettingsManager="*res://scripts/SettingsManager.gd"
+
 [display]
 
 window/size/viewport_width=1280
@@ -19,5 +23,6 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_items/default_texture_filter=0
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"

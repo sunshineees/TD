@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://SettingsScene"]
+[gd_scene load_steps=3 format=3 uid="uid://SettingsScene"]
 
 [ext_resource type="Script" path="res://scripts/Settings.gd" id="1_settings"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/menu_background.png" id="2_bg"]
 
 [node name="Settings" type="Control"]
 layout_mode = 3
@@ -11,54 +12,119 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_settings")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="TextureRect" parent="."]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.109804, 0.164706, 0.207843, 1)
+texture = ExtResource("2_bg")
+stretch_mode = 6
 
-[node name="Title" type="Label" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -300.0
-offset_top = 80.0
-offset_right = 300.0
-offset_bottom = 140.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "НАСТРОЙКИ"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -60.0
-offset_right = 150.0
-offset_bottom = 60.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/."]
+[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
-theme_override_constants/separation = 16
 
-[node name="Hint" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="RowMaster" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
 layout_mode = 2
-text = "Настройки появятся позже"
-horizontal_alignment = 1
+theme_override_constants/separation = 12
+
+[node name="LblMasterName" type="Label" parent="CenterContainer/VBoxContainer/RowMaster"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Общая"
+
+[node name="SliderMaster" type="HSlider" parent="CenterContainer/VBoxContainer/RowMaster"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+
+[node name="ValMaster" type="Label" parent="CenterContainer/VBoxContainer/RowMaster"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="RowMusic" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblMusicName" type="Label" parent="CenterContainer/VBoxContainer/RowMusic"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Музыка"
+
+[node name="SliderMusic" type="HSlider" parent="CenterContainer/VBoxContainer/RowMusic"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+
+[node name="ValMusic" type="Label" parent="CenterContainer/VBoxContainer/RowMusic"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="RowSfx" type="HBoxContainer" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblSfxName" type="Label" parent="CenterContainer/VBoxContainer/RowSfx"]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+text = "Звуки"
+
+[node name="SliderSfx" type="HSlider" parent="CenterContainer/VBoxContainer/RowSfx"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+min_value = 0.0
+max_value = 100.0
+step = 1.0
+value = 100.0
+
+[node name="ValSfx" type="Label" parent="CenterContainer/VBoxContainer/RowSfx"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="ChkFullscreen" type="CheckBox" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+text = "Полный экран / Оконный"
 
 [node name="BtnBack" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
+size_flags_horizontal = 4
 text = "Назад"

@@ -1,18 +1,22 @@
 extends Control
 ## Главное меню игры.
 ## Кнопки: Начать игру, Продолжить игру, Настройки, Выход.
+## Название и кнопки центрируются CenterContainer с якорями full rect.
 
 const SAVE_PATH := "user://savegame.dat"
 const LEVEL_SCENE := "res://scenes/Level.tscn"
 const SETTINGS_SCENE := "res://scenes/Settings.tscn"
 
-@onready var btn_new_game: Button = $Margin/CenterContainer/VBoxContainer/BtnNewGame
-@onready var btn_continue: Button = $Margin/CenterContainer/VBoxContainer/BtnContinue
-@onready var btn_settings: Button = $Margin/CenterContainer/VBoxContainer/BtnSettings
-@onready var btn_quit: Button = $Margin/CenterContainer/VBoxContainer/BtnQuit
+@onready var btn_new_game: Button = $CenterContainer/VBoxContainer/BtnNewGame
+@onready var btn_continue: Button = $CenterContainer/VBoxContainer/BtnContinue
+@onready var btn_settings: Button = $CenterContainer/VBoxContainer/BtnSettings
+@onready var btn_quit: Button = $CenterContainer/VBoxContainer/BtnQuit
 
 
 func _ready() -> void:
+	# Nearest-фильтрация для пиксельного фона.
+	$Background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+
 	# Кнопка "Продолжить" доступна только при наличии сохранения.
 	btn_continue.disabled = not FileAccess.file_exists(SAVE_PATH)
 
