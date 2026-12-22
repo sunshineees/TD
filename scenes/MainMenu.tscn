@@ -3,7 +3,9 @@
 [ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_mainmenu"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/menu_background.png" id="2_bg"]
 
-[node name="MainMenu" type="Control"]
+[sub_resource type="Theme" id="Theme_81u18"]
+
+[node name="MainMenu" type="Control" unique_id=1706360947]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,20 +51,24 @@ layout_mode = 2
 [node name="BtnNewGame" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ykhv")
 text = "Начать игру"
 
 [node name="BtnContinue" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ykhv")
 disabled = true
 text = "Продолжить игру"
 
 [node name="BtnSettings" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ykhv")
 text = "Настройки"
 
 [node name="BtnQuit" type="Button" parent="CenterContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 56)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ykhv")
 text = "Выход"
